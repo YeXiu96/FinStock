@@ -90,15 +90,15 @@ Setiap baris di bawah ini merupakan satu *test scenario* (1 aktor, 1 rangkaian a
 
 ## 4. Detail Script dan Bukti
 
-Seluruh skrip otomasi tersimpan di direktori `frontend/cypress/` dengan dukungan *custom commands* ([commands.js](file:///d:/FInStock/frontend/cypress/support/commands.js)), konfigurasi viewport & video ([cypress.config.js](file:///d:/FInStock/frontend/cypress.config.js)), serta *fixture* data terpusat ([testData.json](file:///d:/FInStock/frontend/cypress/fixtures/testData.json)):
+Seluruh skrip otomasi tersimpan di direktori `frontend/cypress/` pada branch [`automatedtesting`](https://github.com/YeXiu96/FinStock/tree/automatedtesting) dengan dukungan *custom commands* ([commands.js](https://github.com/YeXiu96/FinStock/blob/automatedtesting/frontend/cypress/support/commands.js)), konfigurasi viewport & video ([cypress.config.js](https://github.com/YeXiu96/FinStock/blob/automatedtesting/frontend/cypress.config.js)), serta *fixture* data terpusat ([testData.json](https://github.com/YeXiu96/FinStock/blob/automatedtesting/frontend/cypress/fixtures/testData.json)):
 
-* **Tautan Kode Sumber Spec:**
-  1. [tc-auth-01.cy.js](file:///d:/FInStock/frontend/cypress/e2e/tc-auth-01.cy.js)
-  2. [tc-exp-01.cy.js](file:///d:/FInStock/frontend/cypress/e2e/tc-exp-01.cy.js)
-  3. [tc-inv-01.cy.js](file:///d:/FInStock/frontend/cypress/e2e/tc-inv-01.cy.js)
-  4. [tc-menu-01.cy.js](file:///d:/FInStock/frontend/cypress/e2e/tc-menu-01.cy.js)
-  5. [tc-trx-01.cy.js](file:///d:/FInStock/frontend/cypress/e2e/tc-trx-01.cy.js)
-  6. [tc-vnd-01.cy.js](file:///d:/FInStock/frontend/cypress/e2e/tc-vnd-01.cy.js)
+* **Tautan Kode Sumber Spec (GitHub):**
+  1. [tc-auth-01.cy.js](https://github.com/YeXiu96/FinStock/blob/automatedtesting/frontend/cypress/e2e/tc-auth-01.cy.js)
+  2. [tc-exp-01.cy.js](https://github.com/YeXiu96/FinStock/blob/automatedtesting/frontend/cypress/e2e/tc-exp-01.cy.js)
+  3. [tc-inv-01.cy.js](https://github.com/YeXiu96/FinStock/blob/automatedtesting/frontend/cypress/e2e/tc-inv-01.cy.js)
+  4. [tc-menu-01.cy.js](https://github.com/YeXiu96/FinStock/blob/automatedtesting/frontend/cypress/e2e/tc-menu-01.cy.js)
+  5. [tc-trx-01.cy.js](https://github.com/YeXiu96/FinStock/blob/automatedtesting/frontend/cypress/e2e/tc-trx-01.cy.js)
+  6. [tc-vnd-01.cy.js](https://github.com/YeXiu96/FinStock/blob/automatedtesting/frontend/cypress/e2e/tc-vnd-01.cy.js)
 
 * **Keluaran Terminal Runner (`npx cypress run --browser chrome --headed`):**
 
@@ -172,10 +172,10 @@ Pada eksekusi `tc-inv-01.cy.js`, terdapat **1 kegagalan autentik** pada skenario
   `AssertionError: Timed out retrying after 4000ms: Expected to find content: '/kapasitas|maksimum|melebihi 500/i' but never did.` (pada `tc-inv-01.cy.js:115`)
 * **Expected Result:** Sesuai `REQ-007` (kapasitas maksimum gudang `500`), saat menginput `stok = 550`, sistem seharusnya menolak penyimpanan dan menampilkan pesan validasi batas kapasitas.
 * **Actual Result:** Permintaan `POST /api/persediaan` mengembalikan `HTTP 201 Created`, bahan baku `"AAA Gula Overcap Cypress"` tetap tersimpan, dan muncul toast `"Bahan baku baru berhasil ditambahkan"`.
-* **Confirmed Root Cause (SUT Defect `INC-MOD3-001`):** Kegagalan ini **bukan salah skrip maupun locator**, melainkan cacat validasi pada aplikasi itu sendiri. Pada [Persediaan.jsx](file:///d:/FInStock/frontend/src/pages/Persediaan.jsx#L236-L241) dan [persediaan.routes.js](file:///d:/FInStock/backend/src/modules/persediaan/persediaan.routes.js#L31-L34), validasi baru memeriksa batas bawah (`Number(formData.stok) < 0` / `.isFloat({ min: 0 })`) tanpa aturan batas atas (`max: 500`).
+* **Confirmed Root Cause (SUT Defect `INC-MOD3-001`):** Kegagalan ini **bukan salah skrip maupun locator**, melainkan cacat validasi pada aplikasi itu sendiri. Pada [Persediaan.jsx](https://github.com/YeXiu96/FinStock/blob/automatedtesting/frontend/src/pages/Persediaan.jsx#L236-L241) dan [persediaan.routes.js](https://github.com/YeXiu96/FinStock/blob/automatedtesting/backend/src/modules/persediaan/persediaan.routes.js#L31-L34), validasi baru memeriksa batas bawah (`Number(formData.stok) < 0` / `.isFloat({ min: 0 })`) tanpa aturan batas atas (`max: 500`).
 * **Penanganan & Isolasi:** Sesuai ketentuan Modul 5, *assertion* tidak diubah agar tampak lulus, kegagalan tetap didokumentasikan beserta tangkapan layar `(failed).png`, dan data uji `AAA Gula Overcap Cypress` tetap dibersihkan otomatis oleh hook `after()` agar database Supabase tidak kotor.
 
-*(Catatan perbaikan teknis skrip selama Pre-Lab: fungsi `cy.screenshot()` sempat memicu `RangeError` `stitchScreenshots` Jimp pada halaman Persediaan saat dijalankan mode `--headed` beresolusi DPI tinggi Windows; masalah ini sudah diselesaikan di [e2e.js](file:///d:/FInStock/frontend/cypress/support/e2e.js) dengan menetapkan `Cypress.Screenshot.defaults({ capture: 'viewport' })`).*
+*(Catatan perbaikan teknis skrip selama Pre-Lab: fungsi `cy.screenshot()` sempat memicu `RangeError` `stitchScreenshots` Jimp pada halaman Persediaan saat dijalankan mode `--headed` beresolusi DPI tinggi Windows; masalah ini sudah diselesaikan di [e2e.js](https://github.com/YeXiu96/FinStock/blob/automatedtesting/frontend/cypress/support/e2e.js) dengan menetapkan `Cypress.Screenshot.defaults({ capture: 'viewport' })`).*
 
 ---
 
