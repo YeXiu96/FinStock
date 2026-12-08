@@ -1,0 +1,36 @@
+{
+  "owner": {
+    "username": "owner",
+    "password": "owner123"
+  },
+  "menuSample": {
+    "nama": "AAA Paket Ayam Cypress",
+    "kategori": "MAKANAN",
+    "hargaValid": "25000",
+    "hargaInvalid": "-5000"
+  },
+  "vendorSample": {
+    "nama": "CV Cypress Pangan Test",
+    "teleponValid": "081234567890",
+    "teleponInvalid": "08123",
+    "email": "cypress@pangan.id",
+    "alamat": "Jl. Uji Otomasi No. 5, Malang"
+  },
+  "persediaanSample": {
+    "namaValid": "AAA Beras Cypress Test",
+    "namaOverCap": "AAA Gula Overcap Cypress",
+    "kategori": "BAHAN_POKOK",
+    "satuan": "kg",
+    "stokAman": "50",
+    "stokMin": "20",
+    "stokNegatif": "-10",
+    "stokOverCap": "550",
+    "hargaSatuan": "12000"
+  },
+  "pengeluaranSample": {
+    "keteranganValid": "Uji Cypress Beli Minyak",
+    "jumlahValid": "150000",
+    "jumlahInvalid": "-25000",
+    "kategori": "OPERASIONAL"
+  }
+}
